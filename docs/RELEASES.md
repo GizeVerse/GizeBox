@@ -1,0 +1,24 @@
+# Release history
+
+## v1.1.0 — Android background operation
+
+Published builds:
+
+| Platform | File | Version |
+|---|---|---|
+| Windows 10/11 x64 | `GizeBox-1.0.1-x64.msi` | **1.0.1 (unchanged)** |
+| Android 8.0+ | `GizeBox-1.1.0-rc-debugsigned.apk` | **1.1.0 (build 3)** |
+
+- **Android: optional background operation** (off by default). A foreground service with a permanent notification (Pause/Resume, Stop), boxes and events drawn over other apps with the *Display over other apps* permission, optional start after reboot, and clear permission explanations. See [ANDROID_BACKGROUND.md](ANDROID_BACKGROUND.md).
+- The release is tagged v1.1.0 because of the Android feature. **The Windows installer is the same 1.0.1 build** as before; it does not contain the new Android feature (Windows needs none of it).
+- The Android APK is a **debug-signed** test build (same certificate as earlier test builds, so it updates them in place).
+
+## 1.0.1 (build 2) — earlier test builds, not published before this repository
+
+- **Full-screen stage.** Boxes and events use the whole available screen instead of a small card; on Windows everything outside the objects is click-through; on Android the objects float over the app screen.
+- **The box enters through a random screen edge**, stops at a random place and leaves through an edge when rejected or ignored; it can be dragged anywhere.
+- **Twenty new events** (40 in total) and 231 new synthesized sounds.
+
+## 1.0.0 — first test builds, not published
+
+The first Windows installer and Android APK: the box with several personalities, 20 events, scheduler, tray app on Windows, in-app experience on Android.
