@@ -28,7 +28,7 @@ Get the files from the [latest release](../../releases/latest).
 | Platform | File | Version | Notes |
 |---|---|---|---|
 | Windows 10/11 (64-bit) | `GizeBox-1.0.1-x64.msi` | 1.0.1 | Per-user installer (designed not to need administrator rights). **Not code-signed.** |
-| Android 8.0+ | `GizeBox-1.1.0-rc-debugsigned.apk` | 1.1.0 (build 3) | **Debug-signed test build**, adds optional background operation. |
+| Android 8.0+ | `GizeBox-1.1.1-rc-debugsigned.apk` | 1.1.1 (build 4) | **Debug-signed test build**, optional background operation with a render watchdog and a Diagnostics screen. |
 
 SHA-256 checksums are in [CHECKSUMS.md](CHECKSUMS.md) and in the release assets (`SHA256SUMS.txt`).
 
@@ -52,7 +52,7 @@ What it needs, what it does not do, and where it can fail (force stop, some phon
 ## What was tested
 
 - **Windows:** the owner tested the Windows build on a real PC.
-- **Android 1.1.0 background operation:** verified on **Android emulators** (API 35 in depth, key flows also on API 34 and 36). It has **not** been tested on a physical Android phone yet, and not on Android 13 or older, or on phones with manufacturer-specific battery managers. See [docs/ANDROID_BACKGROUND.md](docs/ANDROID_BACKGROUND.md) for the exact list.
+- **Android 1.1.1 background operation:** verified on **Android emulators** (Android 17 / API 37 on host GPU and software GL; earlier builds also API 34-36), with real screenshots of a box over another app after the GizeBox screen was closed. A report from a real phone said 1.1.0 did not reliably show boxes; **that failure could not be reproduced on an emulator**, so 1.1.1 adds a render watchdog and a Diagnostics screen. It has **not** been tested on a physical Android phone by the maintainers yet, and not on Android 13 or older, or on phones with manufacturer-specific battery managers. See [docs/ANDROID_BACKGROUND.md](docs/ANDROID_BACKGROUND.md) for the exact list.
 
 ## Release history
 

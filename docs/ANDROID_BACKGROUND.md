@@ -49,3 +49,9 @@ In *Settings → Background operation*: the on/off switch, a status line (Runnin
 An independent check on the exact release APK (API 35 emulator) covered: upgrade over the previous version keeping data and signature; first launch with nothing running; the full enable flow; the foreground service and notification; closing the app; a box arriving over Chrome while the app was closed; dragging a box; opening an event over another app; touches outside the objects reaching the app beneath; Pause, Resume and Stop; no duplicate services or windows after repeated toggling; reopening the app reconnecting to the running service; overlay permission revoked while running; notification permission denied; reboot with autostart on (starts) and off (does not start); screen off and on; and force stop. No crash or "not responding" dialog attributable to GizeBox was found in the retained logs.
 
 Some steps used the emulator's developer tooling (for example granting the overlay permission, closing the app task, shortening the interval for a stress run). Physical-device testing has not been done.
+
+## Diagnostics (1.1.1)
+
+*Settings → Background operation → Diagnostics* shows whether the service is running, whether the overlay engine is ready, when the last frame was drawn and any last error. **Show a test box now** sends a box through the real service and overlay path and reports whether it was drawn. **Copy log** copies a short, bounded log (kept only on the phone; no network, no account data) so it can be shared if boxes still do not appear. The log records service start and stop, overlay attach and first frame, watchdog actions, and why the previous process ended.
+
+Phone makers' battery features (for example Samsung's sleeping apps and background usage limits) can still stop background apps; if boxes stop appearing, check those settings. This has not been tested on a Samsung phone.

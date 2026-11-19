@@ -1,5 +1,17 @@
 # Release history
 
+## v1.1.1 — Android background reliability
+
+| Platform | File | Version |
+|---|---|---|
+| Android 8.0+ | `GizeBox-1.1.1-rc-debugsigned.apk` | **1.1.1 (build 4)** |
+| Windows | unchanged, see v1.1.0 | 1.0.1 |
+
+- Fixes for reports that boxes did not reliably appear over other apps when the GizeBox screen was closed. Not reproduced on emulators, so this is a hardening release: the overlay now counts as shown only after Flutter really drew a frame (plus a transparency check), a watchdog retries with the other render mode and then abandons a stuck box so the scheduler never wedges, a fresh view is used for every box, and errors are logged instead of swallowed.
+- "A box has arrived" notifications are never planned while background operation owns scheduling.
+- New *Settings → Background operation → Diagnostics*: health lines, **Show a test box now**, **Copy log**.
+- Debug-signed, same certificate as 1.1.0 (updates it in place).
+
 ## v1.1.0 — Android background operation
 
 Published builds:
