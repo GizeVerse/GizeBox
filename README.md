@@ -15,7 +15,7 @@ You never have to open a box. Everything leaves again, and you stay in control.
 ## Features
 
 - **An unexpected box.** It arrives from a random screen edge, stops in a random place, waits, and leaves through an edge if you ignore or reject it. It has several personalities (shy, impatient, sleepy, stubborn, show-off, broken and more).
-- **40 events**, mixing visual surprises, small interactive moments, absurd situations and tiny challenges. They are a surprise, so they are not listed here.
+- **200 events**, mixing visual surprises, small interactive moments, absurd situations, character scenes and a few boss encounters. They are a surprise, so they are not listed here.
 - **Synthesized sound** (optional, with its own volume control). Nothing plays after an event ends.
 - **The whole screen is the stage**, and only the little objects are touchable. Everything else on your screen keeps working normally.
 - **Always in your control:** pause, resume and stop at any time, choose how often boxes arrive, and set quiet hours.
@@ -27,23 +27,28 @@ Get the files from the [latest release](../../releases/latest).
 
 | Platform | File | Version | Notes |
 |---|---|---|---|
-| Windows 10/11 (64-bit) | `GizeBox-1.0.1-x64.msi` | 1.0.1 | Per-user installer (designed not to need administrator rights). **Not code-signed.** |
-| Android 8.0+ | `GizeBox-1.1.1-rc-debugsigned.apk` | 1.1.1 (build 4) | **Debug-signed test build**, optional background operation with a render watchdog and a Diagnostics screen. |
+| Windows 10/11 (64-bit) | `GizeBox-1.2.0-windows-x64.msi` | 1.2.0 (build 5) | **Recommended.** Per-user installer, no administrator rights needed. **Not code-signed.** |
+| Windows 10/11 (64-bit) | `GizeBox-1.2.0-windows-x64-portable.zip` | 1.2.0 (build 5) | Portable alternative: unzip and run `gizebox.exe`; no installer or uninstaller. **Not code-signed.** |
+| Android 8.0+ | `GizeBox-1.2.0.apk` | 1.2.0 (build 5) | Universal APK (arm64, 32-bit ARM, x86_64), package `com.gizeverse.gizebox`. **Signed with GizeBox's permanent release key.** |
+
+GizeBox is also listed, with the same files, on [gizeverse.com](https://gizeverse.com/en/products/gizebox).
 
 SHA-256 checksums are in [CHECKSUMS.md](CHECKSUMS.md) and in the release assets (`SHA256SUMS.txt`).
 
-> **Honest status.** These are test builds shared for personal use. The Windows installer is unsigned, so Windows SmartScreen will warn. The Android APK is signed with Android's *debug* key, not a production key, and is not a Play Store build. See [docs/INSTALL.md](docs/INSTALL.md).
+> **Honest status.** The Windows installer is not code-signed, so Windows SmartScreen will warn. The Android APK is signed with GizeBox's permanent release key but is not on Google Play, so you install it yourself. The Android app was tested on an Android emulator, not yet on a physical phone. See [docs/INSTALL.md](docs/INSTALL.md).
+>
+> **Upgrading on Android from an earlier test APK** (1.1.0, 1.1.1 or any `rc-debugsigned` file): those used a different, temporary key, so **uninstall the old GizeBox first**. This erases its data on that phone. Later updates install over 1.2.0 normally.
 
 ## Install in short
 
 - **Windows:** download the MSI, check the checksum, double-click it. If SmartScreen appears, choose *More info* then *Run anyway*. GizeBox lives in the system tray; its startup option is off unless you turn it on.
-- **Android:** download the APK, allow *install unknown apps* for your browser or file manager, and install it. Android or Google Play Protect may warn about an unrecognised developer.
+- **Android:** download the APK, allow *install unknown apps* for your browser or file manager, and install it. Google Play Protect may ask you to confirm, because GizeBox is not on Google Play. For boxes over other apps, tap **Start floating box** on the home screen and allow notifications and *Display over other apps*.
 
 Details: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Android: background operation (optional, off by default)
 
-By default GizeBox on Android works while its app is open. In *Settings → Background operation* you can switch on background operation so boxes can arrive over other apps even after you close the GizeBox screen.
+By default GizeBox on Android works while its app is open. The **Floating box** card on the home screen (or *Settings → Background operation*) switches on background operation, so boxes can arrive over other apps even after you close the GizeBox screen. It explains what it does first and then uses Android's own permission screens.
 
 This is real Android functionality, not a fake timer: a foreground service keeps GizeBox scheduling, with a **permanent, visible notification** (with Pause and Stop buttons), and boxes are drawn with Android's "Display over other apps" permission. Touches outside GizeBox's own little objects go straight to the app underneath.
 
@@ -51,8 +56,9 @@ What it needs, what it does not do, and where it can fail (force stop, some phon
 
 ## What was tested
 
-- **Windows:** the owner tested the Windows build on a real PC.
-- **Android 1.1.1 background operation:** verified on **Android emulators** (Android 17 / API 37 on host GPU and software GL; earlier builds also API 34-36), with real screenshots of a box over another app after the GizeBox screen was closed. A report from a real phone said 1.1.0 did not reliably show boxes; **that failure could not be reproduced on an emulator**, so 1.1.1 adds a render watchdog and a Diagnostics screen. It has **not** been tested on a physical Android phone by the maintainers yet, and not on Android 13 or older, or on phones with manufacturer-specific battery managers. See [docs/ANDROID_BACKGROUND.md](docs/ANDROID_BACKGROUND.md) for the exact list.
+- **Automated (1.2.0 source):** 43,829 tests passed, 0 failed; static analysis clean.
+- **Windows 1.2.0:** the program inside the MSI was run on Windows 11 x64: events played start to finish and the app quit cleanly (exit code 0, no crash record). A full MSI install on a separate machine and the upgrade from 1.0.1 were not tried.
+- **Android 1.2.0:** this exact signed APK was checked (signature, package, version, processor types) and run on an **Android emulator** (Android 15): install, the floating box permission flow, a box and an event over another app, and *Stop* from the notification. Earlier builds of the same code were also checked on emulators for rotation, lock/unlock and permission revocation. **Not yet tested on a physical phone**, or on phones with manufacturer-specific battery managers.
 
 ## Release history
 
