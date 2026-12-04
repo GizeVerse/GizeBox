@@ -27,8 +27,11 @@ Get the files from the [latest release](../../releases/latest).
 
 | Platform | File | Version | Notes |
 |---|---|---|---|
-| Windows 10/11 (64-bit) | `GizeBox-1.0.1-x64.msi` | 1.0.1 | Per-user installer (designed not to need administrator rights). **Not code-signed.** |
-| Android 8.0+ | `GizeBox-1.1.1-rc-debugsigned.apk` | 1.1.1 (build 4) | **Debug-signed test build**, optional background operation with a render watchdog and a Diagnostics screen. |
+| Windows 10/11 (64-bit) | `GizeBox-1.2.0-windows-x64.msi` | 1.2.0 (build 5) | **Latest.** Per-user installer, no administrator rights needed. All 200 events. **Not code-signed.** |
+| Windows 10/11 (64-bit) | `GizeBox-1.2.0-windows-x64-portable.zip` | 1.2.0 (build 5) | Portable alternative: unzip and run `gizebox.exe`; no installer or uninstaller. **Not code-signed.** |
+| Android 8.0+ | *1.2.0 coming* | – | The 1.2.0 Android build will be published once it is signed with GizeBox's permanent release key. The older `GizeBox-1.1.1-rc-debugsigned.apk` remains on the [v1.1.1 release](../../releases/tag/v1.1.1) as a **debug-signed test build**, not the official Android app. |
+
+GizeBox is also listed, with the same files, on [gizeverse.com](https://gizeverse.com/en/products/gizebox).
 
 SHA-256 checksums are in [CHECKSUMS.md](CHECKSUMS.md) and in the release assets (`SHA256SUMS.txt`).
 
