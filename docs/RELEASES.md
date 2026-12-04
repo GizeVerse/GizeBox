@@ -1,5 +1,18 @@
 # Release history
 
+## v1.2.0 (build 5) — the complete 200-event collection, Windows and Android
+
+| Platform | File | Version |
+|---|---|---|
+| Windows 10/11 x64 | `GizeBox-1.2.0-windows-x64.msi` (installer) and `GizeBox-1.2.0-windows-x64-portable.zip` (portable) | **1.2.0 (build 5)** |
+| Android 8.0+ | `GizeBox-1.2.0.apk` (universal) | **1.2.0 (build 5)** |
+
+- 200 events: 40 new ones, 23 of them playful takes on recognisable things (no brand or person names), four new character voices.
+- Quality fixes across the collection, better layouts in small windows, and a fix for a crash while quitting on Windows.
+- Android: a *Floating box* card on the home screen to start, pause and stop boxes over other apps.
+- **First Android build signed with GizeBox's permanent release key.** The earlier Android test builds below were debug-signed and are superseded: uninstall them before installing 1.2.0 (this erases their data). The Windows installer is still not code-signed.
+- Full notes: the [v1.2.0 release](../../../releases/tag/v1.2.0).
+
 ## v1.1.1 — Android background reliability
 
 | Platform | File | Version |
